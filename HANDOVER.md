@@ -21,7 +21,7 @@
 
 ## 3. 現在の状態
 
-- 最新コミット: `ed90f76`「Add 2-term TC modes and 2/3/4 term comparison」（2→4 項）。4 項は `c5d0dbe`、範囲外検出は `58e2edf`、ドキュメントは `27a0586`。
+- 最新コミット: `1a068eb`「Add FP16 extended-range and adaptive Tensor Core modes」。H=128/256 測定は `cbc0295`、2/3/4 項は `ed90f76`、範囲外検出は `58e2edf`、ドキュメントは `27a0586`。
 - 成果物（.exe / .bin / .rgb / .mp4 / .log / .png）は `.gitignore` 対象。ソースと .md とチェックスクリプトのみ管理。
 - 6 研究すべてに詳細 .md と生ログがある。OZAKI_SCHEME.md が索引、README.md が入口。
 
