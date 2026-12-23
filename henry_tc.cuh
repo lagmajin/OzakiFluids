@@ -1,11 +1,20 @@
 #include <mma.h>
 #include <cuda_fp16.h>
-template<int kind> __device__ void tc_collision(double*x,double*y){
+template<int kind> __device__ bool tc_in_range(double x){
+ if(!isfinite(x))return false;
+ if(x==0.0)return true;
+ if(kind==0)return fabs(x)>=9.183549615799121e-41&&fabs(x)<=3.3895313892515355e38;
+ if(kind==2)return fabs(x)>=2.3283064365386963e-10&&fabs(x)<=256.0;
+ return fabs(x)>=5.960464477539063e-8&&fabs(x)<=65504.0;
+}
+template<int kind> __device__ void tc_collision(double*x,double*y,bool&ok){
  using namespace nvcuda;
  using V=typename std::conditional<kind==0,__nv_bfloat16,__half>::type;
  __shared__ __align__(32) V A[4][32*32],B[4][32*32];
  __shared__ __align__(32) float Z[4][32*32];
  int warp=threadIdx.x/32,lane=threadIdx.x%32;
+ #pragma unroll
+ for(int q=0;q<19;q++)ok&=tc_in_range<kind>(x[q]);
  for(int q=0;q<32;q++)B[warp][q*32+lane]=V(entry(lane,q));
  __syncwarp();
  double d[19];

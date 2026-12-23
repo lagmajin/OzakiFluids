@@ -16,13 +16,12 @@
 
 - GPU: RTX 4070 Ti（sm_89）
 - CUDA: 13.2、Visual Studio 18 Community x64、`nvcc -O3 -arch=sm_89`
-- 検証: Julia（`check*.jl`, `stages.jl` など）。Julia のバージョン依存は各 .md の再現手順を参照。
+- 検証: Julia（`check*.jl`, `stages.jl` など）。この環境では Julia が PATH にないため、比較は `compare_bins.py`（Python のみ）で代替できる。Julia のバージョン依存は各 .md の再現手順を参照。
 - 測定はすべて RTX 4070 Ti。6 歩予熱後に初期化し直し、初期化・診断・出力を除いて GPU 同期まで計時。試行順は交替、中央値（試行数は研究ごとに異なる）。クロックと他負荷は固定していない。
 
 ## 3. 現在の状態
 
-- 最新コミット: `25c40d7`「Compare factored mixed-precision collision methods」（FAIR.md と precision 系、21:06 JST）
-- 未コミット: `README.md` の 2 行追記と `OZAKI_SCHEME.md`（研究横断の索引）。引き継ぎ前にコミットするか判断が必要。
+- 最新コミット: ドキュメントは `27a0586`「Add research handover and Ozaki scheme index」。範囲外検出は実装・検証済みで、この変更に含めてコミットする。
 - 成果物（.exe / .bin / .rgb / .mp4 / .log / .png）は `.gitignore` 対象。ソースと .md とチェックスクリプトのみ管理。
 - 6 研究すべてに詳細 .md と生ログがある。OZAKI_SCHEME.md が索引、README.md が入口。
 
@@ -61,7 +60,7 @@ Julia 検証は、対応する .bin 生成後に `julia check*.jl` などを実�
 
 - 測定は単発〜少数試行で、クロック・負荷を固定していない。小差の順位（例: 6.977 vs 6.928）は保証しない。性能比較には固定クロックでの反復測定が必要。
 - 方式 8（Ozaki II 8 法）は H=256 の 16 歩で 789 ms/歩に達し反復中止。H=256 の短時間測定は不安定な場合がある（tc64 方式 4 の 38.88–108.35 ms）。
-- 範囲外セルは FP64 簡約へフォールバック（duct / tc64 / FAIR）。henrytc / tcec は固定倍率の範囲外検出が未実装。フォールバック 0 は今回の全測定での話で、一般の分布で保証しない。
+- 範囲外セルは FP64 簡約へフォールバック（duct / tc64 / FAIR）。henrytc / tcec は固定倍率の範囲外を検出して FP64 へフォールバックし、該当セルがあれば終了コード 7 で棄却する（H=64、1200歩: BF16 fallback 0、FP16 非拡大 67,733,898、FP16 拡大 619,264）。フォールバック 0 は今回の全測定での話で、一般の分布で保証しない。
 - 方式 11 は下位 13 ビット（−4096..4095）で法 256,255 を厳密復元。±32640 が区別できないため 14 ビットへの単純拡張は不可。
 - FAIR 方式 18 は共有指数 30 ビット。小さい入力が埋もれる（例: (1, 2^-32)）、出力の相殺で相対誤差が増える。非有限入力の物理的復旧は保証しない。
 - 最大格子の全場照合は未実施（duct H=384、tc64 768³ 相当、MRT H=256 など）。小格子の照合を大格子へ外挿しない。
@@ -73,7 +72,7 @@ Julia 検証は、対応する .bin 生成後に `julia check*.jl` などを実�
 
 1. 未コミットの README 追記と OZAKI_SCHEME.md を整理してコミット（履歴に研究索引を残す）。コミットは依頼があれば行う。
 2. 主要な速度比較を固定クロック・同一試行順で再測定。特に MRT の 1 vs 7 vs 11、STAGES の 1 vs 14 vs 16、FAIR の 1 vs 16 vs 18。中央値と試行間ばらつきを残す。
-3. henrytc / tcec に範囲外検出（固定倍率の OOR）を追加し、STAGES 14/16 と同じ終了コード 7 の棄却を入れる。
+3. 完了: henrytc / tcec に範囲外検出を追加し、FP64 フォールバックと終了コード 7 の棄却を実装。H=64、1200歩で BF16 は fallback 0（exit 0）、FP16 非拡大は 67,733,898（exit 7）、FP16 拡大は 619,264（exit 7）。次は範囲外の割合を減らす入力/方式の検討か、フォールバック許容の運用を決める。
 4. H=256 / 768³ 相当で全場照合を実施。現状は小格子の照合のみ。
 5. ozaki.cu の FP64 入力パスと完全な DGEMM 速度を検証。n=1024 の 1.7479 ms の外れ値原因を確認。
 6. 14/16 の整数状態 + 衝突の 1.5 倍改善について、IMMA 残す/捨てるの比較を SASS と実測で詰める（17/18 との差の切り分け）。
@@ -82,18 +81,18 @@ Julia 検証は、対応する .bin 生成後に `julia check*.jl` などを実�
 
 ## 7. ファイルマップ（主要）
 
-- 索引: `OZAKI_SCHEME.md`, `README.md`
+- 索引: `OZAKI_SCHEME.md`, `README.md`, `HANDOVER.md`
 - 3D 渦: `speed3.md`, `flow3.cu`, `flowab.cu`, `quotient.cuh`, `run3.ps1`, `runab.ps1`, `runq.ps1`
 - ダクト: `duct.md`, `tc64.md`, `duct.cu`, `duct64.cu`, `buildduct.cmd`, `build64.cmd`, `repeat.ps1`, `final64.ps1`, `longtc.ps1`
 - MRT / 段階: `MRT.md`, `STAGES.md`, `mrt.cu`, `mrt.cuh`, `mrt2` 系ビルド, `stages.cu`, `stages.jl`, `checkmrt.jl`
 - 精度比較: `FAIR.md`, `precision.cu`, `precision_fair.cu`, `precision_types.cuh`, `checkfair.jl`, `strictfair_check.jl`
 - Tensor Core: `henrytc.cu`, `tcec.cu`, `henry_tc.cuh`, `tcec_tc.cuh`, `buildhenrytc.cmd`, `buildtcec.cmd`, `checkhenrytc.jl`, `checktcec.jl`
-- 検証ユーティリティ: `verify.jl`, `accuracy.jl`, `tiles.jl`, `prune.jl`, `fluid.jl`, `fluidmg.jl`, `vortex.jl`, `adaptive*.jl`, `fp64.jl`, `gpu_fp64.jl`, `check64.jl`, `checkduct.jl`, `compareduct.jl`, `stats64.jl`
+- 検証ユーティリティ: `verify.jl`, `accuracy.jl`, `tiles.jl`, `prune.jl`, `fluid.jl`, `fluidmg.jl`, `vortex.jl`, `adaptive*.jl`, `fp64.jl`, `gpu_fp64.jl`, `check64.jl`, `checkduct.jl`, `compareduct.jl`, `stats64.jl`, `compare_bins.py`
 - ビルド/実行: 各 `build*.cmd`, `*.ps1`, `*.cmd`（`stages.cmd`, `strict.cmd`, `reuse.cmd` など）
 
 ## 8. 引き継ぎ時のチェックリスト
 
-- [ ] 最新コミットと未コミット差分を確認（現在: README 2 行、OZAKI_SCHEME.md）
+- [ ] 最新コミットと未コミット差分を確認（範囲外検出の追加後）
 - [ ] 対象 GPU / CUDA / VS のバージョンを確認（RTX 4070 Ti、CUDA 13.2、sm_89）
 - [ ] 空きメモリを確認（最大格子は主要配列の 1.3 倍 + 1 GiB 目安。duct 最大は約 2.53 GiB のホスト側）
 - [ ] ビルドコマンドと .bin 生成、Julia 検証の順で再現

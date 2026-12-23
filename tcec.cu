@@ -33,7 +33,7 @@ template<int mode,bool move> __global__ void mrt(double*a,Grid g){
   E[q]=k*(t+3*z);E[q+1]=k*(t-3*z);
  }
  double y[19];
- if constexpr(mode==15||mode==16||mode==17){ double d[19]; for(int q=0;q<19;q++)d[q]=E[q]-f[q]; tc_collision<mode==15?0:mode==16?1:2>(d,y); }else if constexpr(mode==13||mode==14){
+ if constexpr(mode==15||mode==16||mode==17){ double d[19]; for(int q=0;q<19;q++)d[q]=E[q]-f[q]; bool ok=true; tc_collision<mode==15?0:mode==16?1:2>(d,y,ok); if(!ok){atomicAdd(g.bad,1ull); factored(d,y);} }else if constexpr(mode==13||mode==14){
   float z[3][19];
   for(int q=0;q<19;q++){
    double d=E[q]-f[q];
@@ -129,7 +129,9 @@ int main(int argc,char**argv){
  if(out)fclose(out);
  std::sort(times.begin(),times.end());
  printf("h=%d steps=%d mode=%d ms=%.6f min=%.6f max=%.6f fluid=%d drift=%.12g ux=%.13g transverse=%.12g reverse=%d fallback=%llu\n",h,s,m,times[r/2],times.front(),times.back(),cnt,mass/cnt-1,u/cnt,sqrt(e/cnt),back,bad);
- return !std::isfinite(mass+u+e)||fabs(mass/cnt-1)>.005?6:0;
+ int rc=!std::isfinite(mass+u+e)||fabs(mass/cnt-1)>.005?6:0;
+  if(m>=15&&m<=17&&bad>0)rc=7;
+  return rc;
 }
 
 
