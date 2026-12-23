@@ -21,7 +21,7 @@
 
 ## 3. 現在の状態
 
-- 最新コミット: `58e2edf`「Detect out-of-range fixed-multiplier Tensor Core collisions」（範囲外検出・FP64 フォールバック・exit 7）。ドキュメントは `27a0586`。
+- 最新コミット: `c5d0dbe`「Add 4-term Tensor Core split comparison」（3→4 項）。範囲外検出は `58e2edf`、ドキュメントは `27a0586`。
 - 成果物（.exe / .bin / .rgb / .mp4 / .log / .png）は `.gitignore` 対象。ソースと .md とチェックスクリプトのみ管理。
 - 6 研究すべてに詳細 .md と生ログがある。OZAKI_SCHEME.md が索引、README.md が入口。
 
