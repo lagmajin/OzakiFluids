@@ -33,7 +33,7 @@ template<int mode,bool move> __global__ void mrt(double*a,Grid g){
   E[q]=k*(t+3*z);E[q+1]=k*(t-3*z);
  }
  double y[19];
- if constexpr(mode==15||mode==16||mode==17){ double d[19]; for(int q=0;q<19;q++)d[q]=E[q]-f[q]; bool ok=true; tc_collision<mode==15?0:mode==16?1:2>(d,y,ok); if(!ok){atomicAdd(g.bad,1ull); factored(d,y);} }else if constexpr(mode==18){ double d[19]; for(int q=0;q<19;q++)d[q]=E[q]-f[q]; bool ok=true; tc_collision<2,4>(d,y,ok); if(!ok){atomicAdd(g.bad,1ull); factored(d,y);} }else if constexpr(mode==13||mode==14){
+ if constexpr(mode==15||mode==16||mode==17){ double d[19]; for(int q=0;q<19;q++)d[q]=E[q]-f[q]; bool ok=true; tc_collision<mode==15?0:mode==16?1:2>(d,y,ok); if(!ok){atomicAdd(g.bad,1ull); factored(d,y);} }else if constexpr(mode==18){ double d[19]; for(int q=0;q<19;q++)d[q]=E[q]-f[q]; bool ok=true; tc_collision<2,4>(d,y,ok); if(!ok){atomicAdd(g.bad,1ull); factored(d,y);} }else if constexpr(mode==19){ double d[19]; for(int q=0;q<19;q++)d[q]=E[q]-f[q]; bool ok=true; tc_collision<2,2>(d,y,ok); if(!ok){atomicAdd(g.bad,1ull); factored(d,y);} }else if constexpr(mode==13||mode==14){
   float z[3][19];
   for(int q=0;q<19;q++){
    double d=E[q]-f[q];
@@ -102,7 +102,7 @@ template<int M> void mrtloop(double*a,Grid g,int steps){
 int main(int argc,char**argv){
  if(argc<5){puts("mrt H steps mode reps [out.bin]");return 1;}
  int h=atoi(argv[1]),s=atoi(argv[2]),m=atoi(argv[3]),r=atoi(argv[4]);
- if(h<16||h%16||h>256||s<2||s%2||m<0||m>18||r<1||r%2==0)return 1;
+ if(h<16||h%16||h>256||s<2||s%2||m<0||m>19||r<1||r%2==0)return 1;
  int N=3*h*h*h;size_t avail,total;CK(cudaMemGetInfo(&avail,&total));
  if(153ull*N+900ull*1024*1024>avail){puts("memory guard");return 4;}
  Grid g{h,3*h,N,mem<unsigned char>(N),mem<U>(1)};
@@ -112,7 +112,7 @@ int main(int argc,char**argv){
   start64<<<N/BS,BS>>>(a,g);CK(cudaMemset(g.bad,0,8));CK(cudaDeviceSynchronize());
   auto t=std::chrono::steady_clock::now();
   int k=j<0?6:s;
-  switch(m){case 0:mrtloop<0>(a,g,k);break;case 1:mrtloop<1>(a,g,k);break;case 2:mrtloop<2>(a,g,k);break;case 3:mrtloop<3>(a,g,k);break;case 4:mrtloop<4>(a,g,k);break;case 5:mrtloop<5>(a,g,k);break;case 7:mrtloop<7>(a,g,k);break;case 8:mrtloop<8>(a,g,k);break;case 9:mrtloop<9>(a,g,k);break;case 11:mrtloop<11>(a,g,k);break;case 13:mrtloop<13>(a,g,k);break;case 15:mrtloop<15>(a,g,k);break;case 17:mrtloop<17>(a,g,k);break;case 18:mrtloop<18>(a,g,k);break;case 16:mrtloop<16>(a,g,k);break;case 14:mrtloop<14>(a,g,k);break;case 12:mrtloop<12>(a,g,k);break;case 10:mrtloop<10>(a,g,k);break;case 6:mrtloop<6>(a,g,k);break;}
+  switch(m){case 0:mrtloop<0>(a,g,k);break;case 1:mrtloop<1>(a,g,k);break;case 2:mrtloop<2>(a,g,k);break;case 3:mrtloop<3>(a,g,k);break;case 4:mrtloop<4>(a,g,k);break;case 5:mrtloop<5>(a,g,k);break;case 7:mrtloop<7>(a,g,k);break;case 8:mrtloop<8>(a,g,k);break;case 9:mrtloop<9>(a,g,k);break;case 11:mrtloop<11>(a,g,k);break;case 13:mrtloop<13>(a,g,k);break;case 15:mrtloop<15>(a,g,k);break;case 17:mrtloop<17>(a,g,k);break;case 18:mrtloop<18>(a,g,k);break;case 19:mrtloop<19>(a,g,k);break;case 16:mrtloop<16>(a,g,k);break;case 14:mrtloop<14>(a,g,k);break;case 12:mrtloop<12>(a,g,k);break;case 10:mrtloop<10>(a,g,k);break;case 6:mrtloop<6>(a,g,k);break;}
   CK(cudaDeviceSynchronize());
   if(j>=0)times.push_back(std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-t).count()/s);
  }
@@ -130,7 +130,7 @@ int main(int argc,char**argv){
  std::sort(times.begin(),times.end());
  printf("h=%d steps=%d mode=%d ms=%.6f min=%.6f max=%.6f fluid=%d drift=%.12g ux=%.13g transverse=%.12g reverse=%d fallback=%llu\n",h,s,m,times[r/2],times.front(),times.back(),cnt,mass/cnt-1,u/cnt,sqrt(e/cnt),back,bad);
  int rc=!std::isfinite(mass+u+e)||fabs(mass/cnt-1)>.005?6:0;
-  if(m>=15&&m<=18&&bad>0)rc=7;
+  if(m>=15&&m<=19&&bad>0)rc=7;
   return rc;
 }
 

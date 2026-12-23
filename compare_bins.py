@@ -22,5 +22,7 @@ def compare(ref_path, test_path):
 compare('hentc1.bin', 'hentc15.bin')
 compare('hentc1.bin', 'hentc16.bin')
 compare('hentc1.bin', 'hentc18.bin')
+compare('hentc1.bin', 'hentc19.bin')
 compare('hentc1.bin', 'tcec17.bin')
 compare('hentc1.bin', 'tcec18.bin')
+compare('hentc1.bin', 'tcec19.bin')
