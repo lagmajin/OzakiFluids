@@ -1,0 +1,185 @@
+#define main duct_driver
+#include "duct64.cu"
+#undef main
+#include "mrt.cuh"
+#include "compact.cuh"
+#include "twomod.cuh"
+#include "precision_types.cuh"
+template<int mode,bool move> __global__ void mrt(double*a,Grid g){
+ int i=blockIdx.x*BS+threadIdx.x;
+ bool solid=g.solid[i];
+ if(__all_sync(0xffffffff,solid))return;
+ double f[19],m[4],E[19];
+ #pragma unroll
+ for(int q=0;q<19;q++){
+  double v=.03125;
+  if(!solid){
+   if constexpr(move){
+    int x=i%g.L,j=i-cx(q)-g.L*(cy(q)+g.h*cz(q))+(x<cx(q)?g.L:x-cx(q)>=g.L?-g.L:0);
+    v=g.solid[j]?a[i+size_t(q)*g.N]:a[j+size_t(opp(q))*g.N];
+   }else v=a[i+size_t(q)*g.N];
+  }
+  f[q]=v;
+ }
+ direct(f,m);
+ double u=m[1]/m[0]+.62*2.e-6,v=m[2]/m[0],w=m[3]/m[0];
+ double base=1.-1.5*(u*u+v*v+w*w),rho=m[0]/36.;
+ E[0]=12*rho*base;
+ #pragma unroll
+ for(int q=1;q<19;q+=2){
+  double z=cx(q)*u+cy(q)*v+cz(q)*w;
+  double t=base+4.5*z*z,k=q<=6?2*rho:rho;
+  E[q]=k*(t+3*z);E[q+1]=k*(t-3*z);
+ }
+ double y[19];
+ if constexpr(mode>=16){
+  double x[19];for(int q=0;q<19;q++)x[q]=E[q]-f[q];
+  if constexpr(mode==16){
+   DS a[19],b[19];for(int q=0;q<19;q++)a[q]=DS(x[q]);
+   factored(a,b);for(int q=0;q<19;q++)y[q]=double(b[q]);
+  }else if constexpr(mode==17){
+   DD a[19],b[19];for(int q=0;q<19;q++)a[q]=DD(x[q]);
+   factored(a,b);for(int q=0;q<19;q++)y[q]=double(b[q]);
+  }else{
+   double mx=0.;bool ok=true;
+   for(int q=0;q<19;q++){mx=fmax(mx,fabs(x[q]));ok&=isfinite(x[q]);}
+   int e=0;frexp(mx,&e);double scale=ldexp(1.,e-30);
+   ok&=isfinite(scale)&&scale>0.;
+   if(!ok){
+    if(!solid)atomicAdd(g.bad,1ull);
+    factored(x,y);
+   }else{
+    long long v[19],z[19];
+    for(int q=0;q<19;q++)v[q]=__double2ll_rn(x[q]/scale);
+    factored(v,z);for(int q=0;q<19;q++)y[q]=double(z[q])*scale;
+   }
+  }
+ }else if constexpr(mode>=13){
+  double x[19];for(int q=0;q<19;q++)x[q]=E[q]-f[q];
+  if constexpr(mode==13){
+   for(int j=0;j<19;j++){
+    float hi=0.f,lo=0.f;
+    for(int q=0;q<19;q++){
+     float a=float(x[q]),b=float(x[q]-double(a)),c=float(entry(j,q));
+     float p=a*c,pe=fmaf(a,c,-p)+b*c;
+     float t=hi+p,bb=t-hi;
+     float e=(hi-(t-bb))+(p-bb)+lo+pe;
+     hi=t+e;lo=e-(hi-t);
+    }
+    y[j]=double(hi)+double(lo);
+   }
+  }else if constexpr(mode==14){
+   for(int j=0;j<19;j++){
+    double sum=0.,correction=0.;
+    for(int q=0;q<19;q++){
+     double term=entry(j,q)*x[q],z=term-correction,t=sum+z;
+     correction=(t-sum)-z;sum=t;
+    }
+    y[j]=sum;
+   }
+  }else{
+   // One shared binary exponent for the 19 values, 30-bit signed mantissas.
+   double mx=0.;for(int q=0;q<19;q++)mx=fmax(mx,fabs(x[q]));
+   int e=0;frexp(mx,&e);double scale=ldexp(1.,e-30);
+   long long v[19];
+   for(int q=0;q<19;q++)v[q]=__double2ll_rn(x[q]/scale);
+   for(int j=0;j<19;j++){
+    long long z=0;for(int q=0;q<19;q++)z+=entry(j,q)*v[q];
+    y[j]=double(z)*scale;
+   }
+  }
+ }else if constexpr(mode<=1){
+  #pragma unroll
+  for(int q=0;q<19;q++)E[q]-=f[q];
+  if constexpr(mode==0){
+   #pragma unroll
+   for(int j=0;j<19;j++){
+    double s=0;
+    #pragma unroll
+    for(int q=0;q<19;q++)if(entry(j,q))s+=entry(j,q)*E[q];
+    y[j]=s;
+   }
+  }else factored(E,y);
+ }else{
+  U X[19],Y[19];bool ok=true;
+  #pragma unroll
+  for(int q=0;q<19;q++){
+   bool valid=(unsigned(U(__double_as_longlong(f[q]))>>52)-1016u<6u)&&(unsigned(U(__double_as_longlong(E[q]))>>52)-1016u<6u);
+   U z=bits59(E[q])-bits59(f[q]);
+   valid&=z+(1ull<<54)<(1ull<<55);
+   ok&=valid;X[q]=valid?z:0;
+  }
+  if constexpr(mode==2)factored(X,Y);
+  else if constexpr(mode>=11)twoMod(X,Y);else if constexpr(mode>=7)compact<(mode%2==0)>(X,Y);else mat<(mode==4||mode==6)>(X,Y);
+  if constexpr(mode==5||mode==6||mode==9||mode==10||mode==12){
+   U ref[19];factored(X,ref);
+   for(int j=0;j<19;j++)if(ref[j]!=Y[j])asm("trap;");
+  }
+  #pragma unroll
+  for(int q=0;q<19;q++)y[q]=rounded(I(Y[q]));
+  if(!ok&&!solid){
+   atomicAdd(g.bad,1ull);
+   for(int q=0;q<19;q++)E[q]-=f[q];
+   factored(E,y);
+  }
+ }
+ if(solid)return;
+ #pragma unroll
+ for(int q=0;q<19;q++){
+  double val=f[q]+y[q]*(1./31.);
+  if constexpr(move){
+   int x=i%g.L,j=i+cx(q)+g.L*(cy(q)+g.h*cz(q))+(x+cx(q)<0?g.L:x+cx(q)>=g.L?-g.L:0);
+   if(g.solid[j])a[i+size_t(opp(q))*g.N]=val;
+   else a[j+size_t(q)*g.N]=val;
+  }else a[i+size_t(opp(q))*g.N]=val;
+ }
+}
+template<int M> void mrtloop(double*a,Grid g,int steps){
+ for(int k=0;k<steps;k+=2){
+  mrt<M,true><<<g.N/BS,BS>>>(a,g);mrt<M,false><<<g.N/BS,BS>>>(a,g);
+ }
+}
+int main(int argc,char**argv){
+ if(argc<5){puts("mrt H steps mode reps [out.bin]");return 1;}
+ int h=atoi(argv[1]),s=atoi(argv[2]),m=atoi(argv[3]),r=atoi(argv[4]);
+ if(h<16||h%16||h>256||s<2||s%2||m<0||m>18||r<1||r%2==0)return 1;
+ int N=3*h*h*h;size_t avail,total;CK(cudaMemGetInfo(&avail,&total));
+ if(153ull*N+900ull*1024*1024>avail){puts("memory guard");return 4;}
+ Grid g{h,3*h,N,mem<unsigned char>(N),mem<U>(1)};
+ double*a=mem<double>(19ull*N);
+ std::vector<double> times;
+ for(int j=-1;j<r;j++){
+  start64<<<N/BS,BS>>>(a,g);CK(cudaMemset(g.bad,0,8));CK(cudaDeviceSynchronize());
+  auto t=std::chrono::steady_clock::now();
+  int k=j<0?6:s;
+  switch(m){case 0:mrtloop<0>(a,g,k);break;case 1:mrtloop<1>(a,g,k);break;case 2:mrtloop<2>(a,g,k);break;case 3:mrtloop<3>(a,g,k);break;case 4:mrtloop<4>(a,g,k);break;case 5:mrtloop<5>(a,g,k);break;case 7:mrtloop<7>(a,g,k);break;case 8:mrtloop<8>(a,g,k);break;case 9:mrtloop<9>(a,g,k);break;case 11:mrtloop<11>(a,g,k);break;case 13:mrtloop<13>(a,g,k);break;case 14:mrtloop<14>(a,g,k);break;case 16:mrtloop<16>(a,g,k);break;case 17:mrtloop<17>(a,g,k);break;case 18:mrtloop<18>(a,g,k);break;case 15:mrtloop<15>(a,g,k);break;case 12:mrtloop<12>(a,g,k);break;case 10:mrtloop<10>(a,g,k);break;case 6:mrtloop<6>(a,g,k);break;}
+  CK(cudaDeviceSynchronize());
+  if(j>=0)times.push_back(std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-t).count()/s);
+ }
+ U bad;CK(cudaMemcpy(&bad,g.bad,8,cudaMemcpyDeviceToHost));
+ FILE*out=argc>5?fopen(argv[5],"wb"):nullptr;if(argc>5&&!out)return 5;
+ int chunk=std::min(N,262144);auto p=mem<double4>(chunk);std::vector<double4> host(chunk);
+ double mass=0,u=0,e=0;int cnt=0,back=0;
+ for(int off=0;off<N;off+=chunk){
+  int len=std::min(N-off,chunk);
+  read64<<<len/BS,BS>>>(a,g,p,off);CK(cudaMemcpy(host.data(),p,len*sizeof(double4),cudaMemcpyDeviceToHost));
+  if(out&&fwrite(host.data(),32,len,out)!=len)return 5;
+  for(int j=0;j<len;j++){auto v=host[j];if(v.x!=0){cnt++;mass+=v.x;u+=v.y;e+=v.z*v.z+v.w*v.w;back+=v.y<0;}}
+ }
+ if(out)fclose(out);
+ std::sort(times.begin(),times.end());
+ printf("h=%d steps=%d mode=%d ms=%.6f min=%.6f max=%.6f fluid=%d drift=%.12g ux=%.13g transverse=%.12g reverse=%d fallback=%llu\n",h,s,m,times[r/2],times.front(),times.back(),cnt,mass/cnt-1,u/cnt,sqrt(e/cnt),back,bad);
+ return !std::isfinite(mass+u+e)||fabs(mass/cnt-1)>.005?6:0;
+}
+
+
+
+
+
+
+
+
+
+
+
+

@@ -61,3 +61,5 @@ henrytc.cu は BF16 の片側3項分割、tcec.cu は FP16 の残差を拡大す
 RTX 4070 Ti、384×128×128、30歩、3回中央値は FP64 6.97 ms、BF16 19.21 ms、FP16 残差拡大 13.13 ms。192×64×64、1200歩後の FP64 基準からの速度相対 L2 差は順に 1.92e-10、2.97e-11。計測は初期化・出力を除く。固定倍率の範囲外検出は未実装。
 
 buildhenrytc.cmd と buildtcec.cmd でビルドする。checkhenrytc.jl と checktcec.jl の検証には、実行後に生成される .bin ファイルが必要。生成物は Git に含めない。
+
+[衝突行列を簡約した精度比較](FAIR.md)
