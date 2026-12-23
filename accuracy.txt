@@ -1,0 +1,13 @@
+exact E/E0 0.9387881212869448
+32 1 false steps=20 E/E0 0.899655805 relative_L2 0.0211709
+32 2 false steps=20 E/E0 0.937236838 relative_L2 0.000857741
+32 3 false steps=20 E/E0 0.937239528 relative_L2 0.000855483
+32 3 true steps=20 E/E0 0.937239528 relative_L2 0.000855483
+64 1 false steps=20 E/E0 0.918916691 relative_L2 0.0106915
+64 2 false steps=20 E/E0 0.937318467 relative_L2 0.000815501
+64 3 false steps=20 E/E0 0.937319679 relative_L2 0.000814855
+64 3 true steps=20 E/E0 0.937319679 relative_L2 0.000814855
+64 1 false steps=40 E/E0 0.918797442 relative_L2 0.0107594
+64 2 false steps=40 E/E0 0.938061223 relative_L2 0.000403617
+64 1 false steps=80 E/E0 0.918738174 relative_L2 0.0107934
+64 2 false steps=80 E/E0 0.938432165 relative_L2 0.000198014

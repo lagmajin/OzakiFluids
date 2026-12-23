@@ -1,0 +1,37 @@
+operator exact; H=4359484439294640128 M=13741755155627516160 ratio=0.3172436409994793
+CRT verified including extremal rows
+two-modulus low part exact; 14 bit counterexample verified
+mode 1 velocity relative L2 5.568123101841745e-15
+mode 2 velocity relative L2 7.962438993968208e-15
+mode 3 velocity relative L2 7.962438993968208e-15
+mode 4 velocity relative L2 7.962438993968208e-15
+mode 5 velocity relative L2 7.962438993968208e-15
+mode 6 velocity relative L2 7.962438993968208e-15
+mode 7 velocity relative L2 7.962438993968208e-15
+mode 8 velocity relative L2 7.962438993968208e-15
+mode 9 velocity relative L2 7.962438993968208e-15
+mode 10 velocity relative L2 7.962438993968208e-15
+mode 11 velocity relative L2 7.962438993968208e-15
+mode 12 velocity relative L2 7.962438993968208e-15
+mrtbase.txt mode 0 median 7.270404 range (7.148604, 7.608192)
+mrtbase.txt mode 1 median 7.075342 range (6.927642, 7.382942)
+mrtbase.txt mode 2 median 6.634221 range (6.544529, 6.847404)
+mrtbase.txt mode 3 median 12.378142 range (12.259942, 12.697662)
+mrtbase.txt mode 4 median 24.266421 range (24.219029, 24.747933)
+mrtcompact.txt mode 0 median 7.724229 range (7.2859, 7.825779)
+mrtcompact.txt mode 1 median 7.438412 range (7.426471, 7.5506)
+mrtcompact.txt mode 2 median 7.058929 range (6.984392, 7.162142)
+mrtcompact.txt mode 7 median 7.113646 range (6.942062, 7.19775)
+mrtcompact.txt mode 8 median 8.270067 range (8.1634, 8.327183)
+mrttwo.txt mode 0 median 7.505627 range (7.394107, 7.590627)
+mrttwo.txt mode 1 median 7.361543 range (7.156353, 18.414163)
+mrttwo.txt mode 2 median 7.104387 range (6.791883, 12.65873)
+mrttwo.txt mode 7 median 6.976817 range (6.868707, 18.216867)
+mrttwo.txt mode 8 median 8.23515 range (7.88823, 11.969113)
+mrttwo.txt mode 11 median 6.928253 range (6.914993, 7.216227)
+mrt192.txt mode 0 median 25.388092 range (25.034875, 25.596937)
+mrt192.txt mode 1 median 24.540083 range (24.26265, 56.567942)
+mrt192.txt mode 2 median 23.476433 range (22.579879, 39.626146)
+mrt192.txt mode 7 median 23.099071 range (22.940025, 23.398396)
+mrt192.txt mode 8 median 27.128563 range (25.973367, 27.255308)
+mrt192.txt mode 11 median 23.828354 range (22.644721, 23.864254)

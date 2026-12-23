@@ -1,0 +1,28 @@
+mode 11 relL2=7.962438993968208e-15 max_drho=3.885780586188048e-15
+mode 13 relL2=7.962438993968208e-15 max_drho=3.885780586188048e-15
+mode 14 relL2=6.3112595645313906e-15 max_drho=3.552713678800501e-15
+mode 15 relL2=6.3112595645313906e-15 max_drho=3.552713678800501e-15
+mode 16 relL2=5.623916403528037e-15 max_drho=4.218847493575595e-15
+mode 17 relL2=6.3112595645313906e-15 max_drho=3.552713678800501e-15
+mode 18 relL2=5.623916403528037e-15 max_drho=4.218847493575595e-15
+equal 11 13
+equal 14 15
+equal 14 17
+equal 16 18
+stages.txt mode=1 n=5 median=7.398417 minmax=(7.255197, 7.44431)
+stages.txt mode=11 n=5 median=8.268033 minmax=(8.14721, 8.317903)
+stages.txt mode=13 n=5 median=8.272027 minmax=(8.248823, 8.5288)
+stages.txt mode=14 n=5 median=4.87862 minmax=(4.826143, 5.17195)
+stages.txt mode=15 n=5 median=4.945437 minmax=(4.817047, 5.04784)
+stages.txt mode=16 n=5 median=4.981283 minmax=(4.86827, 5.09845)
+controls.txt mode=1 n=5 median=24.750179 minmax=(24.503812, 25.372488)
+controls.txt mode=14 n=5 median=16.481333 minmax=(16.274392, 17.32775)
+controls.txt mode=16 n=5 median=16.910262 minmax=(16.672158, 17.093325)
+controls.txt mode=17 n=5 median=16.382546 minmax=(16.286983, 16.648287)
+controls.txt mode=18 n=5 median=16.734079 minmax=(16.484592, 16.904242)
+bigstages.txt mode=1 n=1 median=58.490857 minmax=(58.490857, 58.490857)
+bigstages.txt mode=14 n=1 median=40.077118 minmax=(40.077118, 40.077118)
+bigstages.txt mode=16 n=1 median=40.147103 minmax=(40.147103, 40.147103)
+bigstages.txt mode=17 n=1 median=39.106732 minmax=(39.106732, 39.106732)
+6000 steps 14 velocity relL2 1.566761549047649e-14 density max 3.3306690738754696e-15
+6000 steps 16 velocity relL2 1.46879601261778e-14 density max 7.549516567451064e-15

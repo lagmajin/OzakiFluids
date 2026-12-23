@@ -1,0 +1,9 @@
+h=224 steps=30 mode=0 median_ms=26.967260 min=26.29861 max=27.18038 MLUPS=1199.14 fluid=32337415 rho-1=2.3369578e-07 meanUx=0.03845435 crossRMS=0.001896991 peak=0.0598528 reverse=140446 fallback=0
+h=224 steps=30 mode=1 median_ms=13.190360 min=13.16316 max=13.27427 MLUPS=2451.59 fluid=32337415 rho-1=2.3369578e-07 meanUx=0.03845435 crossRMS=0.001896991 peak=0.0598528 reverse=140446 fallback=0
+h=224 steps=30 mode=2 median_ms=34.350070 min=27.93884 max=35.11041 MLUPS=941.41 fluid=32337415 rho-1=6.1105635e-06 meanUx=0.03841328 crossRMS=0.001896913 peak=0.0598664 reverse=147613 fallback=0
+h=224 steps=30 mode=3 median_ms=13.334450 min=13.25520 max=64.52787 MLUPS=2425.10 fluid=32337415 rho-1=1.7738808e-07 meanUx=0.03845435 crossRMS=0.001896992 peak=0.0598528 reverse=140446 fallback=0
+h=224 steps=30 mode=4 median_ms=13.152137 min=13.09898 max=13.27085 MLUPS=2458.72 fluid=32337415 rho-1=1.7735773e-07 meanUx=0.03845435 crossRMS=0.001896992 peak=0.0598528 reverse=140446 fallback=0
+h=224 steps=30 mode=6 median_ms=6.598810 min=6.55748 max=6.62396 MLUPS=4900.49 fluid=32337415 rho-1=4.1675171e-06 meanUx=0.03841308 crossRMS=0.001896935 peak=0.0598514 reverse=147155 fallback=0
+h=224 steps=30 mode=7 median_ms=6.501107 min=6.48706 max=6.54659 MLUPS=4974.14 fluid=32337415 rho-1=6.1105635e-06 meanUx=0.03841328 crossRMS=0.001896913 peak=0.0598664 reverse=147613 fallback=0
+h=224 steps=30 mode=8 median_ms=6.396897 min=6.35857 max=6.44219 MLUPS=5055.17 fluid=32337415 rho-1=4.1675171e-06 meanUx=0.03841308 crossRMS=0.001896935 peak=0.0598514 reverse=147155 fallback=0
+h=384 steps=200 mode=8 median_ms=58.880396 min=58.88040 max=58.88040 MLUPS=2787.46 fluid=164126498 rho-1=5.7507469e-06 meanUx=0.03670325 crossRMS=0.00514388 peak=0.0908698 reverse=900140 fallback=0

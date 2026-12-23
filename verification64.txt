@@ -1,0 +1,23 @@
+mode=1 relative_velocity_L2=6.19448596e-15 max_density_difference=2.6645353e-15
+mode=2 relative_velocity_L2=6.19448596e-15 max_density_difference=2.6645353e-15
+mode=3 relative_velocity_L2=6.19448596e-15 max_density_difference=2.6645353e-15
+mode=4 relative_velocity_L2=7.65709021e-15 max_density_difference=6.1284311e-14
+mode=5 relative_velocity_L2=6.64121593e-15 max_density_difference=6.0396133e-14
+mode=6 relative_velocity_L2=6.64121593e-15 max_density_difference=6.0396133e-14
+mode=7 relative_velocity_L2=6.64121593e-15 max_density_difference=6.0396133e-14
+mode=8 relative_velocity_L2=6.64121593e-15 max_density_difference=6.0396133e-14
+mode=9 relative_velocity_L2=6.64121593e-15 max_density_difference=6.0396133e-14
+mode=10 relative_velocity_L2=6.64121593e-15 max_density_difference=6.0396133e-14
+mode=11 relative_velocity_L2=6.64121593e-15 max_density_difference=6.0396133e-14
+mode=12 relative_velocity_L2=6.64121593e-15 max_density_difference=6.0396133e-14
+mode=13 relative_velocity_L2=6.64121593e-15 max_density_difference=6.0396133e-14
+(1, 2) same bits true
+(2, 3) same bits true
+(5, 6) same bits true
+(6, 7) same bits true
+(7, 8) same bits true
+(6, 9) same bits true
+(9, 10) same bits true
+(6, 11) same bits true
+(11, 12) same bits true
+(6, 13) same bits true

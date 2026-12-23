@@ -1,0 +1,10 @@
+mode=0 L2rel=0 max_abs=0
+mode=1 L2rel=0 max_abs=0
+mode=2 L2rel=0.00280932001 max_abs=0.000184103847
+mode=3 L2rel=2.6444545e-06 max_abs=2.64495611e-07
+mode=4 L2rel=2.62117458e-06 max_abs=2.63564289e-07
+mode=5 L2rel=2.6444545e-06 max_abs=2.64495611e-07
+mode=6 L2rel=0.00264317565 max_abs=0.000175639987
+mode=7 L2rel=0.00280932001 max_abs=0.000184103847
+mode=8 L2rel=0.00264317565 max_abs=0.000175639987
+fmad=false exact equality true

@@ -1,0 +1,34 @@
+n=256 fp=32 steps=50 dt=0.005 nu=0.005 rep=0 alg=AB2 ms=6.33149 E=0.1240642346267 div=1.048e-06 w=0.021849248
+n=256 fp=32 steps=50 dt=0.005 nu=0.005 rep=1 alg=AB2 ms=6.34607 E=0.1240642346267 div=1.048e-06 w=0.021849248
+n=256 fp=32 steps=50 dt=0.005 nu=0.005 rep=2 alg=AB2 ms=6.38836 E=0.1240642346267 div=1.048e-06 w=0.021849248
+n=256 fp=32 steps=50 dt=0.005 nu=0.005 rep=3 alg=AB2 ms=6.41293 E=0.1240642346267 div=1.048e-06 w=0.021849248
+n=256 fp=32 steps=50 dt=0.005 nu=0.005 rep=4 alg=AB2 ms=6.36365 E=0.1240642346267 div=1.048e-06 w=0.021849248
+Q rep=0 ms=1.19723 E=0.124064234544 div=1.1031e-06 relative_full_AB2=7.2296e-08
+Q rep=1 ms=1.18801 E=0.124064234544 div=1.1031e-06 relative_full_AB2=7.2296e-08
+Q rep=2 ms=1.17139 E=0.124064234544 div=1.1031e-06 relative_full_AB2=7.2296e-08
+Q rep=3 ms=1.18691 E=0.124064234544 div=1.1031e-06 relative_full_AB2=7.2296e-08
+Q rep=4 ms=1.16352 E=0.124064234544 div=1.1031e-06 relative_full_AB2=7.2296e-08
+Q median n=256 fp=32 steps=50 dt=0.005 nu=0.005 ms=1.18691 MiB=176.25
+n=256 fp=64 steps=50 dt=0.005 nu=0.005 rep=0 alg=AB2 ms=19.94105 E=0.1240642345421 div=1.777e-15 w=0.021849249
+n=256 fp=64 steps=50 dt=0.005 nu=0.005 rep=1 alg=AB2 ms=20.12277 E=0.1240642345421 div=1.777e-15 w=0.021849249
+n=256 fp=64 steps=50 dt=0.005 nu=0.005 rep=2 alg=AB2 ms=19.79383 E=0.1240642345421 div=1.777e-15 w=0.021849249
+Q rep=0 ms=4.71487 E=0.124064234542 div=1.9071e-15 relative_full_AB2=2.30745e-16
+Q rep=1 ms=4.78491 E=0.124064234542 div=1.9071e-15 relative_full_AB2=2.30745e-16
+Q rep=2 ms=4.70387 E=0.124064234542 div=1.9071e-15 relative_full_AB2=2.30745e-16
+Q median n=256 fp=64 steps=50 dt=0.005 nu=0.005 ms=4.71487 MiB=352.50
+n=256 fp=32 steps=1200 dt=0.005 nu=0.005 rep=0 alg=AB2 ms=6.20150 E=0.07972620549236 div=7.339e-07 w=0.19182456
+Q rep=0 ms=1.20241 E=0.0797262054223 div=8.4963e-07 relative_full_AB2=8.61236e-08
+Q median n=256 fp=32 steps=1200 dt=0.005 nu=0.005 ms=1.20241 MiB=176.25
+n=512 fp=32 steps=10 dt=0.002 nu=0.005 rep=0 alg=AB2 ms=56.12927 E=0.1249250534623 div=1.679e-06 w=0.0017664078
+n=512 fp=32 steps=10 dt=0.002 nu=0.005 rep=1 alg=AB2 ms=55.19566 E=0.1249250534623 div=1.679e-06 w=0.0017664078
+n=512 fp=32 steps=10 dt=0.002 nu=0.005 rep=2 alg=AB2 ms=54.88144 E=0.1249250534623 div=1.679e-06 w=0.0017664078
+Q rep=0 ms=13.43660 E=0.124925053466 div=2.0413e-06 relative_full_AB2=5.46292e-08
+Q rep=1 ms=13.41209 E=0.124925053466 div=2.0413e-06 relative_full_AB2=5.46292e-08
+Q rep=2 ms=13.12627 E=0.124925053466 div=2.0413e-06 relative_full_AB2=5.46292e-08
+Q median n=512 fp=32 steps=10 dt=0.002 nu=0.005 ms=13.41209 MiB=1409.00
+Q rep=0 ms=89.91906 E=0.12496251357 div=3.8558e-15 relative_full_AB2=-1
+Q median n=640 fp=64 steps=10 dt=0.001 nu=0.005 ms=89.91906 MiB=5503.12
+Q rep=0 ms=44.75405 E=0.124925029944 div=2.6008e-06 relative_full_AB2=-1
+Q median n=768 fp=32 steps=20 dt=0.001 nu=0.005 ms=44.75405 MiB=4754.25
+Q rep=0 ms=62.74735 E=0.124970008694 div=2.805e-06 relative_full_AB2=-1
+Q median n=864 fp=32 steps=10 dt=0.0008 nu=0.005 ms=62.74735 MiB=6768.88
