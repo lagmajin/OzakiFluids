@@ -1,5 +1,7 @@
 # CUDA 検証記録
 
+Ozaki スキーム等の研究は [OZAKI_SCHEME.md](OZAKI_SCHEME.md) に横断整理している。引き継ぎは [HANDOVER.md](HANDOVER.md)。
+
 ozaki.cu は整数行列の Ozaki II 型 CRT 検証。Windows CUDA 13.2、sm_89 用。
 Visual Studio x64 開発環境で nvcc -O3 -arch=sm_89 ozaki.cu -o ozaki.exe
 実行例 .\ozaki.exe 256
