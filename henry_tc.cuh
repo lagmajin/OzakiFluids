@@ -7,7 +7,7 @@ template<int kind> __device__ bool tc_in_range(double x){
  if(kind==2)return fabs(x)>=2.3283064365386963e-10&&fabs(x)<=256.0;
  return fabs(x)>=5.960464477539063e-8&&fabs(x)<=65504.0;
 }
-template<int kind> __device__ void tc_collision(double*x,double*y,bool&ok){
+template<int kind,int terms=3> __device__ void tc_collision(double*x,double*y,bool&ok){
  using namespace nvcuda;
  using V=typename std::conditional<kind==0,__nv_bfloat16,__half>::type;
  __shared__ __align__(32) V A[4][32*32],B[4][32*32];
@@ -19,7 +19,7 @@ template<int kind> __device__ void tc_collision(double*x,double*y,bool&ok){
  __syncwarp();
  double d[19];
  for(int q=0;q<19;q++){d[q]=x[q];y[q]=0;}
- for(int p=0;p<3;p++){
+ for(int p=0;p<terms;p++){
   for(int q=0;q<32;q++){
    V z=V(q<19?d[q]:0.);
    A[warp][lane*32+q]=z;
